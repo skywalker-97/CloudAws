@@ -1,64 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My AWS Website</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj Gaurav | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #4facfe, #00f2fe);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: white;
-            text-align: center;
-        }
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
 
-        .container {
-            background: rgba(0, 0, 0, 0.6);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
+body{
+  background:#0f2027;
+  color:white;
+  overflow-x:hidden;
+}
 
-        h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 10%;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
 
-        p {
-            font-size: 18px;
-        }
+nav ul{
+  display:flex;
+  list-style:none;
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #ff9800;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+nav ul li{
+  margin-left:25px;
+}
 
-        .btn:hover {
-            background: #e68900;
-        }
-    </style>
+nav a{
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#00dbde;
+}
+
+/* PARTICLES */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  padding:120px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1{
+  font-size:3rem;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#00dbde,#fc00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.btn{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(90deg,#fc00ff,#00dbde);
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:20px;
+  transition:0.3s;
+  transform-style:preserve-3d;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* SKILLS */
+.skill{
+  margin:15px 0;
+}
+
+.bar{
+  background:#222;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress{
+  height:10px;
+  background:linear-gradient(90deg,#00dbde,#fc00ff);
+}
+
+/* CONTACT */
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{
+    flex-direction:column;
+  }
+}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1> Website Successfully Hosted on AWS EC2</h1>
-        <p>This page is running using Nginx Server.</p>
-        <a href="#" class="btn">Learn More</a>
+<canvas id="particles"></canvas>
+
+<nav>
+  <h2>RAJ</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <h1>Hi, I'm Raj </h1>
+  <p>Full Stack Developer building high-performance modern web applications.</p>
+  <button class="btn">Download Resume</button>
+</section>
+
+<section id="projects">
+  <h1>Projects</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>E-Commerce App</h3>
+      <p>React + Node full stack application.</p>
     </div>
+    <div class="card">
+      <h3>Portfolio Website</h3>
+      <p>Modern animated portfolio design.</p>
+    </div>
+    <div class="card">
+      <h3>Dashboard App</h3>
+      <p>Admin dashboard with analytics.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h1>Skills</h1>
+  <div class="skill">
+    HTML/CSS
+    <div class="bar"><div class="progress" style="width:90%"></div></div>
+  </div>
+  <div class="skill">
+    JavaScript
+    <div class="bar"><div class="progress" style="width:85%"></div></div>
+  </div>
+  <div class="skill">
+    Java
+    <div class="bar"><div class="progress" style="width:80%"></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h1>Contact Me</h1>
+  <input type="text" placeholder="Your Name">
+  <input type="email" placeholder="Your Email">
+  <textarea rows="4" placeholder="Message"></textarea>
+  <button class="btn">Send Message</button>
+</section>
+
+<footer>
+  © 2026 Raj Gaurav | Production Portfolio 🚀
+</footer>
+
+<script>
+/* PARTICLES */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particlesArray = [];
+
+class Particle{
+  constructor(){
+    this.x=Math.random()*canvas.width;
+    this.y=Math.random()*canvas.height;
+    this.size=Math.random()*3+1;
+    this.speedX=Math.random()*1-0.5;
+    this.speedY=Math.random()*1-0.5;
+  }
+  update(){
+    this.x+=this.speedX;
+    this.y+=this.speedY;
+    if(this.x<0||this.x>canvas.width) this.speedX*=-1;
+    if(this.y<0||this.y>canvas.height) this.speedY*=-1;
+  }
+  draw(){
+    ctx.fillStyle="white";
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function init(){
+  particlesArray=[];
+  for(let i=0;i<120;i++){
+    particlesArray.push(new Particle());
+  }
+}
+init();
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particlesArray.forEach(p=>{
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  init();
+});
+</script>
 
 </body>
 </html>
